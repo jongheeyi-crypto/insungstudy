@@ -107,13 +107,14 @@ h1, h2, h3, .today-date { font-family: "Gowun Batang", "Nanum Myeongjo", Georgia
 }
 .card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 4px 10px;
   margin-bottom: 12px;
 }
 .card-head h2 { margin: 0; font-size: 19px; letter-spacing: -0.02em; }
-.card-note { margin: 0; font-size: 12.5px; color: var(--ink-3); }
+.card-note { margin: 0 0 0 auto; font-size: 12.5px; color: var(--ink-3); }
 
 /* ---------- routine controls ---------- */
 .routine-controls {
