@@ -57,7 +57,7 @@ h1, h2, h3, .today-date { font-family: "Gowun Batang", "Nanum Myeongjo", Georgia
   margin-bottom: 16px;
 }
 .hero-art { aspect-ratio: 16 / 7.4; overflow: hidden; background: #fef7e4; }
-.hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 46%; display: block; }
+.hero-art img { width: 100%; height: 100%; object-fit: contain; object-position: center center; display: block; }
 .hero-copy { padding: 16px 20px 20px; }
 .eyebrow {
   margin: 0 0 4px;
