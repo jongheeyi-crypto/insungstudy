@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#faf3e3" />
+<title>ORT 풍차돌리기 독서 기록</title>
+<link rel="icon" href="assets/floppy.jpg" />
+<link rel="apple-touch-icon" href="assets/floppy.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-art">
+      <img src="assets/hero.jpg" alt="나무 아래에서 책을 읽는 아이들과 노란 강아지, 반짝이는 마법 열쇠" />
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Oxford Reading Tree · 풍차돌리기</p>
+      <h1>ORT 독서 기록장</h1>
+      <p class="hero-sub">마법의 열쇠를 한 권씩 모으는 우리집 독서 여정</p>
+      <div class="today-line">
+        <span class="today-date" id="todayDate">—</span>
+        <span class="chip chip-listen">청독 <b id="todayListen">0</b>권</span>
+        <span class="chip chip-read">음독 <b id="todayRead">0</b>권</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="card routine" aria-labelledby="routineTitle">
+    <div class="card-head">
+      <h2 id="routineTitle">🌀 오늘의 풍차돌리기</h2>
+      <p class="card-note">정해 두고, 읽은 날만 콕콕</p>
+    </div>
+
+    <div class="routine-controls">
+      <label class="ctl">
+        <span class="ctl-label"><i class="dot dot-read"></i>음독 단계</span>
+        <select id="readStage" aria-label="음독 단계"></select>
+      </label>
+      <label class="ctl ctl-count">
+        <span class="ctl-label">하루</span>
+        <select id="readCount" aria-label="음독 하루 권수"></select>
+      </label>
+      <label class="ctl">
+        <span class="ctl-label"><i class="dot dot-listen"></i>청독 단계</span>
+        <select id="listenStage" aria-label="청독 단계"></select>
+      </label>
+      <label class="ctl ctl-count">
+        <span class="ctl-label">하루</span>
+        <select id="listenCount" aria-label="청독 하루 권수"></select>
+      </label>
+    </div>
+
+    <div class="picks">
+      <div class="pick-col pick-read">
+        <div class="pick-head">
+          <span class="pick-badge">음독</span>
+          <span class="pick-stage" id="pickReadStage">Stage 1+</span>
+        </div>
+        <ul class="pick-list" id="pickRead"></ul>
+        <p class="pick-empty" id="pickReadEmpty" hidden>이 단계 음독은 모두 기록했어요 🎉</p>
+      </div>
+      <div class="pick-col pick-listen">
+        <div class="pick-head">
+          <span class="pick-badge">청독</span>
+          <span class="pick-stage" id="pickListenStage">Stage 4</span>
+        </div>
+        <ul class="pick-list" id="pickListen"></ul>
+        <p class="pick-empty" id="pickListenEmpty" hidden>이 단계 청독은 모두 기록했어요 🎉</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card overview" aria-labelledby="overviewTitle">
+    <div class="card-head">
+      <h2 id="overviewTitle">📚 전체 진도</h2>
+      <p class="card-note" id="totalNote">261권</p>
+    </div>
+    <div class="ov-row">
+      <span class="ov-label">음독</span>
+      <div class="bar"><i class="bar-read" id="barRead"></i></div>
+      <span class="ov-num" id="ovRead">0 / 261</span>
+    </div>
+    <div class="ov-row">
+      <span class="ov-label">청독</span>
+      <div class="bar"><i class="bar-listen" id="barListen"></i></div>
+      <span class="ov-num" id="ovListen">0 / 261</span>
+    </div>
+  </section>
+
+  <section class="card stages" aria-labelledby="stageTitle">
+    <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="ORT 단계"></div>
+
+    <div class="stage-meta">
+      <h2 id="stageTitle">Stage 1+</h2>
+      <p class="stage-progress" id="stageProgress">청독 0/48 · 음독 0/48 · 전체 48권</p>
+      <div class="bar bar-wide"><i class="bar-read" id="stageBarRead"></i></div>
+      <div class="bar bar-wide"><i class="bar-listen" id="stageBarListen"></i></div>
+    </div>
+
+    <div class="filters">
+      <div class="seg" id="filterSeg" role="group" aria-label="보기 필터">
+        <button type="button" data-filter="all" class="on">전체</button>
+        <button type="button" data-filter="none">미기록</button>
+        <button type="button" data-filter="today">오늘 읽은 책</button>
+      </div>
+      <input type="search" id="search" placeholder="책 제목 검색" autocomplete="off" aria-label="책 제목 검색" />
+    </div>
+
+    <div class="book-head" aria-hidden="true">
+      <span>책</span><span>청독</span><span>음독</span>
+    </div>
+    <ul class="book-list" id="bookList"></ul>
+    <p class="list-empty" id="listEmpty" hidden>조건에 맞는 책이 없어요.</p>
+  </section>
+
+  <details class="card sync" id="syncCard">
+    <summary>
+      <span>📱 기기 동기화</span>
+      <span class="sync-status" id="syncStatus" data-state="off">⚪ 이 기기만 저장</span>
+    </summary>
+    <p class="sync-help">폰과 아이패드에서 같은 기록을 실시간으로 함께 봐요. 한 번 연결하면 이 기기에 기억해 둡니다.</p>
+    <div class="sync-row">
+      <input id="roomInput" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="동기화 링크의 방 코드" aria-label="방 코드" />
+      <button type="button" id="roomConnectBtn" class="btn btn-solid">연결</button>
+    </div>
+    <div class="sync-row">
+      <button type="button" id="roomShareBtn" class="btn">동기화 링크 복사</button>
+      <button type="button" id="roomDisconnectBtn" class="btn btn-ghost">해제</button>
+    </div>
+    <p class="sync-foot">공개 페이지예요. 실명·연락처 없이, 방 코드는 주소창에서 지워집니다.</p>
+  </details>
+
+  <footer class="foot">
+    <img src="assets/floppy.jpg" alt="" class="foot-dog" />
+    <p>한 권 한 권, 천천히 함께 읽어요 <span class="heart">♥</span></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="modal" id="editor" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <p class="modal-kicker" id="editKicker">날짜 고치기</p>
+    <h3 id="editTitle">책 제목</h3>
+    <p class="modal-sub" id="editSub">청독</p>
+    <label class="date-field">
+      <span>읽은 날짜</span>
+      <input type="date" id="editDate" />
+    </label>
+    <div class="modal-actions">
+      <button type="button" id="editClear" class="btn btn-ghost">기록 삭제</button>
+      <span class="spacer"></span>
+      <button type="button" id="editCancel" class="btn">닫기</button>
+      <button type="button" id="editSave" class="btn btn-solid">저장</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
